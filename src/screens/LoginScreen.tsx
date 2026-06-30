@@ -13,7 +13,6 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
-import auth from '@react-native-firebase/auth';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../../App';
 
@@ -38,25 +37,18 @@ export default function LoginScreen({ navigation }: Props) {
   const [isLoading, setIsLoading] = useState(false);
   const scaleAnim = React.useRef(new Animated.Value(1)).current;
 
-  const handleGoogleSignIn = async () => {
-    // For Expo Go (dev mode) — use anonymous sign-in as placeholder
-    // In production build with proper Google Sign-In config, swap this out
+  const handleSignIn = async () => {
     setIsLoading(true);
-    try {
-      // Sign in anonymously for simulator testing
-      await auth().signInAnonymously();
-      navigation.replace('RoleSelection');
-    } catch (error: any) {
-      console.error('Sign-in error:', error);
-      Alert.alert('Sign In Failed', 'Please try again.');
-    } finally {
-      setIsLoading(false);
-    }
+    // Simulator dev mode — navigate directly without Firebase auth
+    await new Promise(resolve => setTimeout(resolve, 800));
+    setIsLoading(false);
+    navigation.replace('RoleSelection');
   };
 
   const onPressIn = () => {
     Animated.spring(scaleAnim, { toValue: 0.96, useNativeDriver: true }).start();
   };
+
   const onPressOut = () => {
     Animated.spring(scaleAnim, { toValue: 1, useNativeDriver: true }).start();
   };
@@ -95,7 +87,7 @@ export default function LoginScreen({ navigation }: Props) {
           <Animated.View style={[styles.btnWrap, { transform: [{ scale: scaleAnim }] }]}>
             <TouchableOpacity
               style={styles.signInBtn}
-              onPress={handleGoogleSignIn}
+              onPress={handleSignIn}
               onPressIn={onPressIn}
               onPressOut={onPressOut}
               disabled={isLoading}

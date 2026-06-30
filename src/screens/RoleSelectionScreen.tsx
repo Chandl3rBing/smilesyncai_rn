@@ -16,15 +16,16 @@ type Props = {
   navigation: NativeStackNavigationProp<RootStackParamList, 'RoleSelection'>;
 };
 
-type Role = 'patient' | 'doctor';
+type Role = 'patient' | 'student';
 
 export default function RoleSelectionScreen({ navigation }: Props) {
   const [selected, setSelected] = useState<Role | null>(null);
 
   const handleContinue = () => {
-    navigation.replace('Main');
+    if (selected === 'patient') navigation.replace('PatientMain');
+    if (selected === 'student') navigation.replace('StudentMain');
   };
-
+  
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle="dark-content" backgroundColor="#F7F8FA" />
@@ -50,25 +51,25 @@ export default function RoleSelectionScreen({ navigation }: Props) {
             <Text style={[styles.cardTitle, selected === 'patient' && styles.cardTitleSelected]}>
               Patient
             </Text>
-            <Text style={styles.cardDesc}>Track my treatment progress</Text>
+            <Text style={styles.cardDesc}>Track my treatment</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={[styles.card, selected === 'doctor' && styles.cardSelected]}
-            onPress={() => setSelected('doctor')}
+            style={[styles.card, selected === 'student' && styles.cardSelected]}
+            onPress={() => setSelected('student')}
             activeOpacity={0.85}
           >
-            <View style={[styles.iconBox, selected === 'doctor' && styles.iconBoxSelected]}>
+            <View style={[styles.iconBox, selected === 'student' && styles.iconBoxSelected]}>
               <Ionicons
-                name="medkit"
+                name="school"
                 size={40}
-                color={selected === 'doctor' ? '#fff' : '#1E3A4B'}
+                color={selected === 'student' ? '#fff' : '#1E3A4B'}
               />
             </View>
-            <Text style={[styles.cardTitle, selected === 'doctor' && styles.cardTitleSelected]}>
-              Doctor
+            <Text style={[styles.cardTitle, selected === 'student' && styles.cardTitleSelected]}>
+              Student
             </Text>
-            <Text style={styles.cardDesc}>Manage my patients</Text>
+            <Text style={styles.cardDesc}>Learn & take quizzes</Text>
           </TouchableOpacity>
         </View>
 
