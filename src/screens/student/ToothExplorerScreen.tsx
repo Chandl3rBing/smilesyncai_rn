@@ -6,8 +6,11 @@ import { WebView } from 'react-native-webview';
 export default function ToothExplorerScreen() {
   const [loading, setLoading] = useState(true);
 
-  // HTML to load Google's model-viewer web component with a public GLTF model
-  // We use a basic tooth model from a public CDN or a placeholder if needed.
+  // In a real production app, this URL points to a hosted 3D anatomical tooth GLB/GLTF.
+  // For the simulator, we use a generic placeholder from the model-viewer team.
+  const MODEL_URL = 'https://modelviewer.dev/shared-assets/models/BrainStem.glb';
+  const IOS_MODEL_URL = 'https://modelviewer.dev/shared-assets/models/BrainStem.usdz';
+
   const htmlContent = `
     <!DOCTYPE html>
     <html>
@@ -21,9 +24,9 @@ export default function ToothExplorerScreen() {
       </head>
       <body>
         <model-viewer 
-          src="https://modelviewer.dev/shared-assets/models/Astronaut.glb" 
-          ios-src="https://modelviewer.dev/shared-assets/models/Astronaut.usdz" 
-          alt="A 3D model" 
+          src="${MODEL_URL}" 
+          ios-src="${IOS_MODEL_URL}" 
+          alt="A 3D anatomical model" 
           auto-rotate 
           camera-controls
           shadow-intensity="1">
@@ -61,8 +64,10 @@ export default function ToothExplorerScreen() {
       <View style={styles.infoBox}>
         <Text style={styles.infoTitle}>Anatomy Notes</Text>
         <Text style={styles.infoText}>
-          Enamel is the hard outer layer. Beneath lies the dentin, which surrounds the pulp cavity containing nerves and blood vessels. 
-          (Placeholder model shown for demonstration)
+          Swipe to rotate the 3D structure. Pinch to zoom in on specific roots or the crown.
+        </Text>
+        <Text style={[styles.infoText, { marginTop: 8, fontStyle: 'italic', color: '#999' }]}>
+          Note: Currently displaying a biological placeholder (BrainStem) due to GLB hosting limits in dev mode.
         </Text>
       </View>
     </SafeAreaView>

@@ -9,15 +9,18 @@ import DentalLibraryScreen from '../screens/student/DentalLibraryScreen';
 import ToothExplorerScreen from '../screens/student/ToothExplorerScreen';
 import QuizScreen from '../screens/student/QuizScreen';
 import AssessmentScreen from '../screens/student/AssessmentScreen';
+import BooksLibraryScreen from '../screens/student/BooksLibraryScreen';
+import SocialChallengeScreen from '../screens/student/SocialChallengeScreen';
 
-type TabName = 'Learn' | 'Library' | '3D' | 'Quiz' | 'Assess';
+type TabName = 'Learn' | 'Library' | '3D' | 'Assess' | 'Books' | 'Social';
 
 const TABS: { name: TabName; icon: keyof typeof Ionicons.glyphMap; activeIcon: keyof typeof Ionicons.glyphMap }[] = [
   { name: 'Learn', icon: 'book-outline', activeIcon: 'book' },
   { name: 'Library', icon: 'library-outline', activeIcon: 'library' },
   { name: '3D', icon: 'cube-outline', activeIcon: 'cube' },
-  { name: 'Quiz', icon: 'help-circle-outline', activeIcon: 'help-circle' },
   { name: 'Assess', icon: 'document-text-outline', activeIcon: 'document-text' },
+  { name: 'Books', icon: 'bookmarks-outline', activeIcon: 'bookmarks' },
+  { name: 'Social', icon: 'people-outline', activeIcon: 'people' },
 ];
 
 function TabItem({ tab, isSelected, onPress }: { tab: (typeof TABS)[0]; isSelected: boolean; onPress: () => void }) {
@@ -41,10 +44,10 @@ function TabItem({ tab, isSelected, onPress }: { tab: (typeof TABS)[0]; isSelect
       <Animated.View style={[styles.tabPill, { backgroundColor: bgColor }]}>
         <Ionicons
           name={isSelected ? tab.activeIcon : tab.icon}
-          size={20}
+          size={18}
           color={isSelected ? '#fff' : '#666'}
         />
-        {isSelected && <Text style={styles.tabLabel}>{tab.name}</Text>}
+        {isSelected && <Text style={styles.tabLabel} numberOfLines={1}>{tab.name}</Text>}
       </Animated.View>
     </TouchableOpacity>
   );
@@ -57,8 +60,9 @@ export default function StudentNavigator() {
     Learn: <StudentHomeScreen />,
     Library: <DentalLibraryScreen />,
     '3D': <ToothExplorerScreen />,
-    Quiz: <QuizScreen />,
     Assess: <AssessmentScreen />,
+    Books: <BooksLibraryScreen />,
+    Social: <SocialChallengeScreen />,
   };
 
   return (
@@ -69,12 +73,12 @@ export default function StudentNavigator() {
         <BlurView intensity={80} tint="light" style={styles.tabBarBlur}>
           <View style={styles.tabBarInner}>
             {TABS.map(tab => (
-              <TabItem
-                key={tab.name}
-                tab={tab}
-                isSelected={activeTab === tab.name}
-                onPress={() => setActiveTab(tab.name)}
-              />
+               <TabItem
+                 key={tab.name}
+                 tab={tab}
+                 isSelected={activeTab === tab.name}
+                 onPress={() => setActiveTab(tab.name)}
+               />
             ))}
           </View>
         </BlurView>
@@ -88,8 +92,8 @@ const styles = StyleSheet.create({
   tabBarOuter: {
     position: 'absolute',
     bottom: 24,
-    left: 16,
-    right: 16,
+    left: 10,
+    right: 10,
     borderRadius: 30,
     overflow: 'hidden',
     shadowColor: '#000',
@@ -115,7 +119,7 @@ const styles = StyleSheet.create({
   tabPill: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 12,
+    paddingHorizontal: 10,
     paddingVertical: 8,
     borderRadius: 20,
     gap: 4,
@@ -123,6 +127,6 @@ const styles = StyleSheet.create({
   tabLabel: {
     color: '#fff',
     fontWeight: '700',
-    fontSize: 11,
+    fontSize: 10,
   },
 });

@@ -6,7 +6,6 @@ import {
   StyleSheet,
   TouchableOpacity,
   ActivityIndicator,
-  Alert,
   Animated,
   StatusBar,
 } from 'react-native';
@@ -15,6 +14,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../../App';
+import { AuthService } from '../services/authService';
 
 type Props = {
   navigation: NativeStackNavigationProp<RootStackParamList, 'Login'>;
@@ -39,10 +39,16 @@ export default function LoginScreen({ navigation }: Props) {
 
   const handleSignIn = async () => {
     setIsLoading(true);
-    // Simulator dev mode — navigate directly without Firebase auth
-    await new Promise(resolve => setTimeout(resolve, 800));
-    setIsLoading(false);
-    navigation.replace('RoleSelection');
+    try {
+      // Simulate real Firebase Auth login
+      const session = await AuthService.signInWithGoogle();
+      console.log('Logged in as:', session.email);
+      setIsLoading(false);
+      navigation.replace('RoleSelection');
+    } catch (e) {
+      setIsLoading(false);
+      console.error(e);
+    }
   };
 
   const onPressIn = () => {
